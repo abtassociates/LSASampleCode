@@ -704,6 +704,7 @@ Because it is relevant and used repeatedly in subsequent steps both for demograp
 | ----------------------------------- | ---------------- |
 | 0                                   | 0                |
 | 1                                   | 1                |
+| in (8,9)                            | -2               |
 | (any other)                         | NULL             |
 
 ### DVStatus
