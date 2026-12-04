@@ -431,7 +431,8 @@ Assign a value of -1 for all non-heads of household under 18 or of unknown age (
 | 2        | tlsa_Person.**SMI** = 1                  | 1 (Disabled)                 |
 | 2        | tlsa_Person.**SUD** = 1                  | 1 (Disabled)                 |
 | 3        | tlsa_Enrollment.**DisabilityStatus** = 0 | 0                            |
-| 4        | (Any other)                              | 99                           |
+| 4        | tlsa_Enrollment.**DisabilityStatus** = -2| 98                           |
+| 5        | (Any other)                              | 99                           |
 
 ### DVStatus
 
