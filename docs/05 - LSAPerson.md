@@ -907,7 +907,7 @@ There are a total of ten valid combinations of **CHTime** and **CHTimeStatus** v
 | -- | 270 | 99 | Client has a total of 270-364 ESSHStreet days and relevant data is missing from *3.917 Living Situation* |
 | -- | 270 | -1 | Client has a total of 270-364 ESSHStreet days and is not missing any relevant *3.917 Living Situation* data |
 | -- | 0 | 99 | Client has a total of 0-269 ESSHStreet days and relevant data is missing from *3.917 Living Situation* |
-| -- | 0 | -1 | Client has a total of 270-364 ESSHStreet days and is not missing any relevant *3.917 Living Situation* data |
+| -- | 0 | -1 | Client has a total of 0-269 ESSHStreet days and is not missing any relevant *3.917 Living Situation* data |
 
 The conditions associated with valid combinations of **CHTime** and **CHTimeStatus** are not all mutually exclusive. **CHTime** and **CHTimeStatus** should be set for the first set of criteria met by records for each person.
 
@@ -963,12 +963,12 @@ AND there is at least one enrollment for the **PersonalID** in tlsa\_Enrollment 
 			-   *DateToStreetESSH* is NULL; or
 			-   *TimesHomelessPastThreeYears* in (8,9,99) or is NULL
 			-   *MonthsHomelessPastThreeYears* in (8,9,99) or is NULL
--   *LengthOfStay* in (10,11) and
-	-   *PreviousStreetESSH* is NULL or *PreviousStreetESSH* not in (0,1); or
-	-   *PreviousStreetESSH* = 1 and
-		-   *DateToStreetESSH* is NULL; or
-		-   *TimesHomelessPastThreeYears* in (8,9,99) or is NULL
-		-   *MonthsHomelessPastThreeYears* in (8,9,99) or is NULL
+	-   *LengthOfStay* in (10,11) and
+		-   *PreviousStreetESSH* is NULL or *PreviousStreetESSH* not in (0,1); or
+		-   *PreviousStreetESSH* = 1 and
+			-   *DateToStreetESSH* is NULL; or
+			-   *TimesHomelessPastThreeYears* in (8,9,99) or is NULL
+			-   *MonthsHomelessPastThreeYears* in (8,9,99) or is NULL
 
 # 5.11 EST/RRH/PSH/RRHSOAgeMin and EST/RRH/PSH/RRHSOAgeMax – LSAPerson
 ``` mermaid
