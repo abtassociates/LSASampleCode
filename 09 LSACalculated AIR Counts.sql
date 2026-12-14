@@ -569,11 +569,11 @@ Populates and references:
 		and hn.MoveInDate >= hn.EntryDate and hn.RelationshipToHoH = 1
 		and hn.EnrollmentCoC = rpt.ReportCoC
 	left outer join hmis_Exit hx on hx.EnrollmentID = hn.EnrollmentID
-	inner join (select hhn.ProjectID, hhn.HouseholdID, hhn.PersonalID, hhn.EntryDate as StartDate, coalesce(hhx.ExitDate, getdate()) as EndDate
+	inner join (select hhn.ProjectID, hhn.HouseholdID, hhn.PersonalID, hhn.EntryDate as StartDate, hhx.ExitDate as EndDate
 		from hmis_Enrollment hhn
 		left outer join hmis_Exit hhx on hhx.EnrollmentID = hhn.EnrollmentID 
 		where hhn.DateDeleted is null and hhx.DateDeleted is null) hh on hh.HouseholdID = hn.HouseholdID 
-			and hh.StartDate <= rpt.ReportStart and hh.EndDate > ReportStart
+			and hh.StartDate <= rpt.ReportStart and (hh.EndDate is null or hh.EndDate > rpt.ReportStart)
 	where rpt.LSAScope = 3 and hp.HMISParticipationType = 1 and p.ProjectType in (9,10)
 		and (hx.ExitDate is null or hx.ExitDate > rpt.ReportStart)
 		and hn.DateDeleted is null and hx.DateDeleted is null

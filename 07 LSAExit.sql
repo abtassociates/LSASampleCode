@@ -16,6 +16,13 @@ Relevant Sections:
 
 truncate table tlsa_Exit
 
+truncate table tlsa_ExitHoHAdult
+truncate table ch_Exclude_exit
+truncate table ch_Include_exit
+truncate table ch_Episodes_exit
+truncate table sys_TimePadded_exit
+truncate table lsa_Exit
+
 if (select LSAScope from lsa_Report) <> 3
 begin
 
@@ -118,7 +125,6 @@ inner join tlsa_HHID qx on qx.HouseholdID = ex.QualifyingExitHHID
 	7.4 HoH and Adult Members of Exit Cohorts
 */
 
-	truncate table tlsa_ExitHoHAdult
 
 	insert into tlsa_ExitHoHAdult (
 		PersonalID, QualifyingExitHHID,
@@ -179,7 +185,6 @@ inner join tlsa_HHID qx on qx.HouseholdID = ex.QualifyingExitHHID
 	7.5 Get Dates to Exclude from Counts of ES/SH/Street Days
 */
 
-	truncate table ch_Exclude_exit
 
 	insert into ch_Exclude_exit (PersonalID, excludeDate, Step)
 	select distinct ha.PersonalID, cal.theDate, '7.5'
@@ -199,7 +204,6 @@ inner join tlsa_HHID qx on qx.HouseholdID = ex.QualifyingExitHHID
 */
 	--ch_Include_exit identifies dates on which a client was in ES/SH or on the street 
 	-- (excluding any dates in ch_Exclude_exit) 
-	truncate table ch_Include_exit
 
 	--Dates enrolled in ES entry/exit or SH
 	insert into ch_Include_exit (PersonalID, ESSHStreetDate, Step)
@@ -299,7 +303,6 @@ inner join tlsa_HHID qx on qx.HouseholdID = ex.QualifyingExitHHID
 /*
 	7.7 Get ES/SH/Street Episodes
 */
-	truncate table ch_Episodes_exit
 
 	-- For any given PersonalID:
 	--	Any ESSHStreetDate in ch_Include_exit without a record for the day before is the start of an episode (episodeStart).
@@ -607,7 +610,6 @@ from tlsa_Exit ex
 				else prior.ActiveHHType end = ex.HHType
 			and dateadd(dd, 6, prior.ExitDate) >= hhid.EntryDate) is null
 
-	truncate table sys_TimePadded_exit
 
 	insert into sys_TimePadded_exit (HoHID, HHType, Cohort, StartDate, EndDate, Step)
 	select distinct ex.HoHID, ex.HHType, ex.Cohort
@@ -848,7 +850,6 @@ where ex.Cohort = -2 and ex.SystemPath is null
 	7.13 Select Data for Export to LSAExit
 */
 
-truncate table lsa_Exit
 insert into lsa_Exit (RowTotal
 	, Cohort, Stat, ExitFrom, ExitTo, ReturnTime, HHType
 	, HHVet, HHChronic, HHDisability, HHFleeingDV, HoHRaceEthnicity

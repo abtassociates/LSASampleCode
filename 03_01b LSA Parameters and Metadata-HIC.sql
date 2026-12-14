@@ -34,7 +34,7 @@ insert into lsa_Report (
 		, '1/28/2027'
 		, 'XX-501'
 		, 'Sample Code Inc.'
-		, 'LSA Online'
+		, 'HIC Online'
 		, 'Molly'			
 		, 'molly@squarepegdata.com'
 		, 3					
