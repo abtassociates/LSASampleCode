@@ -2,6 +2,13 @@
 
 Notable changes to the LSA sample code and sample data. Dates are when the change was merged; see each linked pull request for the full diff.
 
+## 2026-12-14
+
+- HIC runs no longer export old annual rows left in `lsa_Household`, `lsa_Exit`, and `lsa_Calculated`. The `truncate table` statements for them now run for every scope, not just annual. Reported in [#1570](https://github.com/abtassociates/LSASampleCode/issues/1570).
+- Step 9.6 (ReportRow 53) no longer depends on the day the report is run. Open OPH enrollments had `getdate()` as their end date, so a HIC run before `ReportStart` dropped them. Reported in [#1541](https://github.com/abtassociates/LSASampleCode/issues/1541).
+- `SoftwareName` in `03_01b` is `HIC Online` again. Reported in [#1507](https://github.com/abtassociates/LSASampleCode/issues/1507).
+- Regenerated the Sample HIC Output and Temp Tables.
+
 ## 2026-09-18
 
 - Steps 10.6, 10.7, and 11.2 (`10 LSACalculated Data Quality.sql`, `11 LSAReport DQ and ReportDate.sql`) scoped a household to the report's CoC by joining on `HouseholdID` alone, so any household member matching the CoC would qualify -- not specifically the head of household. Restricted the join to `RelationshipToHoH = 1`, matching the pattern already used in steps 9.6 and 11.1. Verified this does not change any currently published Sample Output numbers. Reported in [#1518](https://github.com/abtassociates/LSASampleCode/issues/1518). ([#1519](https://github.com/abtassociates/LSASampleCode/pull/1519))

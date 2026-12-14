@@ -35,6 +35,9 @@ Relevant Sections:
 
 truncate table tlsa_Household
 
+truncate table sys_Time
+truncate table lsa_Household
+
 if (select LSAScope from lsa_Report) <> 3
 begin
 
@@ -637,7 +640,6 @@ set hh.ESTGeography = case when hh.ESTStatus = 0 then -1
 /*
 	6.11 Get Dates Housed in PSH or RRH
 */
-	truncate table sys_Time
 
 	insert into sys_Time (HoHID, HHType, sysDate, sysStatus, Step)
 	select distinct hhid.HoHID, hhid.ActiveHHType, cal.theDate
@@ -990,7 +992,6 @@ from tlsa_Household hh
 	6.19 LSAHousehold
 */
 
-truncate table lsa_Household
 insert into lsa_Household(RowTotal
 	, Stat, ReturnTime
 	, HHType, HHChronic, HHVet, HHDisability, HHFleeingDV, HoHRaceEthnicity

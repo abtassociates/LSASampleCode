@@ -21,10 +21,12 @@ Populates and references:
 
 */
  
+truncate table tlsa_AveragePops
+truncate table lsa_Calculated
+
 if (select LSAScope from lsa_Report) <> 3
 begin
 
-	truncate table tlsa_AveragePops
 
 	insert into tlsa_AveragePops (PopID, Cohort, Step)
 	select 0, Cohort, '8.3.1'
@@ -324,7 +326,6 @@ begin
 	8.4-8.7 Average Days from LSAHousehold 
  */
 
-	truncate table lsa_Calculated 
 
 	insert into lsa_Calculated (Value, Cohort, Universe, HHType
 		, Population, SystemPath, ReportRow, ReportID, Step)
